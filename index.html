@@ -3,12 +3,51 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <title>SnapNote</title>
   <style>
-    body{background-color:#f95ff;
-    color:#f8fafc;
+    body{background-color: #000000;
+    color:#c2ff7f;
     font-family:sans-serif;
     padding:16px;
     margin:0;
+         }
+    .note-card {
+      position:absolute;
+      top:0;
+      left:50%;
+      width : 82%;
+      color: #000000;
+      padding : 14px;
+      border-radius : 12px;
+      font-weight : Bold;
+      word-wrap : break-word;
+      min-width : 300px;
+      aspect-ratio: 1/1;
+      scroll-snap-align: center;
+      display: flex;
+      align-items:center;
+      font-size : 40px;
+      text-align : center;
+      box-sizing: border-box;
+      justify-content : space-between;
+      box-sizing :border-box;
+      flex-direction:column;
+      transition: transform 0.25s ease;
+      
         }
+    .emoji-bar{
+      display: flex;
+      justify-content:space-around;
+      width:100%;
+      font-size:24px;
+      padding-top:8px;
+      border-top:1px solid rgba(0,0,0,0.15);
+      
+    }
+    #notesList {
+      position:relative;
+      height:280px;
+      margin-top:12px
+      
+    }
     </style>
   </head>
       <body>
@@ -26,20 +65,34 @@
   const notesList = document.getElementById("notesList")
   const count = document.getElementById("count");
   let notes = [];
+  let colorShift = 0;
+  const colors = ["#e4c900","#ff4b86","#fd00ff","#00ffca","#ff0000"];
   function showNotes(){
     notesList.innerHTML = "";
-    notes.forEach(function(noteText)
+    notes.forEach(function(noteText,index)
                   {
                     const card = document.createElement("div");
                     card.className ="note-card";
+                    card.style.backgroundColor = colors[(index + colorShift) % colors.length];
+                    card.style.zIndex = notes.length - index
+                    const tilt = index === 0 ? 0 :(index % 2 === 0 ? -5 : 5);
+                    card.style.transform="translateX(-50%) translateY(" + (index * 8)+"px)rotate(" + tilt+ "deg)scale(" +(1-index * 0.04) + ")";
                     card.textContent = noteText;
                     notesList.appendChild(card);
+                    card.addEventListener("click",function() {
+                      const first = notes.shift();
+                      notes.push(first);
+                      colorShift ++;
+                      showNotes();
+                    
                   });
+  });
                     count.textContent = notes.length + " Notes";
   
-                  }
+                      }
   
-  addBtn.addEventListener("click",function(){const text = noteInput.value.trim();
+  addBtn.addEventListener("click", function() {
+  const text = noteInput.value.trim();
                                             if(text==="")return;
                                              notes.push(text);
                                              noteInput.value="";
