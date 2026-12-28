@@ -1,0 +1,50 @@
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>SnapNote</title>
+  <style>
+    body{background-color:#f95ff;
+    color:#f8fafc;
+    font-family:sans-serif;
+    padding:16px;
+    margin:0;
+        }
+    </style>
+  </head>
+      <body>
+        
+<h1>SnapNote</h1>
+        <p id="count"> 0 Notes</p>
+        Add Notes
+<input id="noteInput" type="text" placeholder="Write a Quick Notes :D">
+        <button id="addBtn">Add Note</button>
+<h2>Recent Notes</h2>
+        <div id="notesList"></div>
+<script>
+  const noteInput = document.getElementById("noteInput")
+        const addBtn = document.getElementById("addBtn")
+  const notesList = document.getElementById("notesList")
+  const count = document.getElementById("count");
+  let notes = [];
+  function showNotes(){
+    notesList.innerHTML = "";
+    notes.forEach(function(noteText)
+                  {
+                    const card = document.createElement("div");
+                    card.className ="note-card";
+                    card.textContent = noteText;
+                    notesList.appendChild(card);
+                  });
+                    count.textContent = notes.length + " Notes";
+  
+                  }
+  
+  addBtn.addEventListener("click",function(){const text = noteInput.value.trim();
+                                            if(text==="")return;
+                                             notes.push(text);
+                                             noteInput.value="";
+                                             showNotes();
+  });
+</script>
+      </body>
+</html>
