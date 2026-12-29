@@ -20,7 +20,7 @@ SnapNote is a fast sticky note board where you can write the notes for free with
 - HTML5
 - Java Script
 
-- No AI was used in the process. I used YouTube tutorials to add functions. everything was coded in Acode with Wakatime in mobile
+- No AI was used in the process. I used my school computer science book to add functions. everything was coded in Acode with Wakatime in mobile
 - The project was on the version one
 - I build it to buy a laptop from Hackclub Voyage
 <img width="720" height="1520" alt="Screenshot_2026-12-29-14-37-02-303_com foxdebug acodefree" src="https://github.com/user-attachments/assets/fe4befd8-2d57-4ead-bc6f-e477d0ce3b73" />
