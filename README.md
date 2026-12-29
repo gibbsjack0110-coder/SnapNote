@@ -5,7 +5,7 @@ SnapNote is a fast sticky note board where you can write the notes for free with
 - Has a cool UI
 - Has reactions with emoji
 - can store multiple notes
-- Has a delete button to delete the unwanted notes
+- Has a delete button to delete the unwanted notes easily
 - Easy to use
 - Has Instagram instant style recent notes bar
 - Has multiple colors for notes
@@ -13,7 +13,7 @@ SnapNote is a fast sticky note board where you can write the notes for free with
 - mobile phone friendly
 
 # How to use
-- Go to pubic github repo and add your notes or download the index.html and open it in amy Chrome
+- Go to pubic github repo and add your notes or download the index.html and open it in any Chrome or html viewer
 - 
 # Build With
 - C++
