@@ -105,6 +105,12 @@
         padding-top: 8px;
         border-top: 1px solid rgba(0, 0, 0, 0.15);
       }
+
+      .note-card.fade-out {
+        transform: translateX(100%) rotate(15deg) !important;
+        opacity: 0;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+      }
     </style>
   </head>
   <body>
@@ -126,15 +132,25 @@
       const count = document.getElementById("count");
 
       let notes = [];
-      let colorShift = 0;
-      const colors = ["#e4c900", "#ff4b86", "#fd00ff", "#00ffca", "#ff0000"];
+      const colors = [
+        "#e4c900",
+        "#ff4b86",
+        "#fd00ff",
+        "#00ffca",
+        "#ff5e57",
+        "#00d2ff",
+        "#c2ff7f",
+        "#ff9f43",
+        "#a29bfe",
+        "#2ed573"
+      ];
 
       function showNotes() {
         notesList.innerHTML = "";
-        notes.forEach(function(noteText, index) {
+        notes.forEach(function(note, index) {
           const card = document.createElement("div");
           card.className = "note-card";
-          card.style.backgroundColor = colors[(index + colorShift) % colors.length];
+          card.style.backgroundColor = note.color;
           card.style.zIndex = notes.length - index;
 
           const tilt = index === 0 ? 0 : (index % 2 === 0 ? -5 : 5);
@@ -153,7 +169,7 @@
 
           const textDiv = document.createElement("div");
           textDiv.className = "note-text";
-          textDiv.textContent = noteText;
+          textDiv.textContent = note.text;
           textDiv.addEventListener("touchmove", function(e) {
             e.stopPropagation();
           });
@@ -176,10 +192,13 @@
           card.appendChild(emojiBar);
 
           card.addEventListener("click", function() {
-            const first = notes.shift();
-            notes.push(first);
-            colorShift++;
-            showNotes();
+            if (index !== 0 || notes.length < 2) return;
+            card.classList.add("fade-out");
+            setTimeout(function() {
+              const first = notes.shift();
+              notes.push(first);
+              showNotes();
+            }, 280);
           });
 
           notesList.appendChild(card);
@@ -191,10 +210,11 @@
       addBtn.addEventListener("click", function() {
         const text = noteInput.value.trim();
         if (text === "") return;
-        notes.push(text);
+        const color = colors[notes.length % colors.length];
+        notes.push({ text: text, color: color });
         noteInput.value = "";
         showNotes();
       });
     </script>
   </body>
-</html> 
+</html>
